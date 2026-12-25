@@ -761,7 +761,6 @@ td small {
 }
 .help p,
 .detail p,
-.story p,
 .admin p,
 .questions p,
 .lead p {
@@ -1023,21 +1022,6 @@ dd {
 .detail summary {
   font-size: 16px;
   padding: 8px 0;
-}
-.story {
-  max-width: 850px;
-  margin: auto;
-  padding-top: 12px;
-}
-.story p {
-  font-size: 19px;
-}
-.story h2 {
-  font-size: 30px;
-  margin: 36px 0 12px;
-}
-.story img {
-  border-radius: 20px;
 }
 dialog {
   border: none;
@@ -1668,9 +1652,6 @@ td:not(:first-child) {
     margin: 8px 0 22px;
     gap: 6px;
   }
-  .story p {
-    font-size: 16px;
-  }
   h1 {
     font-size: 32px;
     margin-bottom: 18px;
@@ -1879,7 +1860,6 @@ dialog.leaving::backdrop {
 .pending {
   min-height: 51vh;
 }
-.story,
 .answers {
   max-width: none;
   display: grid;
@@ -1887,34 +1867,14 @@ dialog.leaving::backdrop {
   gap: 7%;
   align-items: start;
 }
-.storyTitle,
 .ask {
   position: sticky;
   top: 40px;
 }
-.storyTitle h1,
 .ask :is(h1, h2) {
   text-wrap: balance;
   margin: 0 0 24px;
 }
-.storyCopy {
-  border-top: 2px solid var(--ink);
-  padding-top: 26px;
-}
-.storyCopy > :first-child {
-  margin-top: 0;
-}
-.storyCopy h2:not(:first-child) {
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.storyCopy img {
-  width: 100%;
-  aspect-ratio: 2.4;
-  object-fit: cover;
-  object-position: 70% 50%;
-}
-.storyCopy p,
 .ask p {
   max-width: 64ch;
   line-height: 1.75;
@@ -2319,14 +2279,12 @@ dialog.leaving::backdrop {
 }
 @media (max-width: 820px) {
   .browse,
-  .answers,
-  .story {
+  .answers {
     grid-template-columns: 100%;
     gap: 20px;
   }
   .rail,
-  .ask,
-  .storyTitle {
+  .ask {
     position: static;
     max-height: none;
   }
@@ -2363,12 +2321,8 @@ dialog.leaving::backdrop {
   .types {
     padding-inline: 8px;
   }
-  .storyTitle h1,
   .ask :is(h1, h2) {
     margin-bottom: 14px;
-  }
-  .storyCopy h2 {
-    font-size: 24px;
   }
   .qa > button {
     padding: 15px;
@@ -2445,6 +2399,532 @@ dialog.leaving::backdrop {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.information {
+  --g: clamp(16px, 1.8vw, 32px);
+  --sz: clamp(20px, 1.65vw, 28px);
+}
+.information h1 {
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+  font-size: clamp(36px, 4vw, 70px);
+}
+.information p,
+.policy p {
+  line-height: 1.6;
+  color: #53544e;
+  text-wrap: pretty;
+  font-size: clamp(15px, 1.07vw, 18px);
+}
+.serviceHero {
+  position: relative;
+  isolation: isolate;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #eee1d4;
+  display: flex;
+  align-items: center;
+  min-height: clamp(360px, 30.5vw, 536px);
+}
+.serviceImage {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.serviceText {
+  padding: clamp(34px, 3.8vw, 68px) 0 clamp(34px, 3.8vw, 68px) 4.5%;
+  width: 54%;
+}
+.serviceText h1 {
+  margin-bottom: clamp(22px, 2vw, 36px);
+}
+.cityChoice {
+  background: #ffffff87;
+  padding: 5px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.cityChoice button {
+  padding: 0 clamp(14px, 1.5vw, 25px);
+  height: 44px;
+  font-size: clamp(14px, 1vw, 17px);
+  border-radius: 50px;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  transition:
+    background 0.34s,
+    color 0.34s,
+    box-shadow 0.34s;
+}
+.cityChoice button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 9px #422b100f;
+  color: var(--ink);
+}
+.cityChoice svg {
+  color: var(--p);
+}
+.tariff {
+  margin-top: clamp(24px, 2.1vw, 38px);
+}
+.tariff strong {
+  font-size: clamp(34px, 3vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 760;
+}
+.tariff span {
+  color: #504941;
+  font-size: clamp(16px, 1.22vw, 21px);
+  margin-left: 5px;
+}
+.serviceText p {
+  margin-top: 12px;
+  color: #40382f;
+  max-width: 43ch;
+  font-size: clamp(16px, 1.17vw, 20px);
+  line-height: 1.54;
+}
+.shipping .serviceText p {
+  min-height: 3.08em;
+}
+.terms,
+.approach > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g);
+}
+.terms {
+  margin-top: var(--g);
+}
+.terms article {
+  border-radius: 21px;
+  padding: clamp(22px, 2.15vw, 38px);
+  background: #f7f6f3;
+}
+.termArt {
+  width: clamp(80px, 6.6vw, 120px);
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  margin: -6px 0 14px -7px;
+}
+.termArt img {
+  width: 300%;
+  max-width: none;
+}
+.terms h2,
+.approach h3,
+.serviceEnd h2 {
+  font-size: var(--sz);
+  line-height: 1.22;
+  letter-spacing: -0.038em;
+}
+.terms h2,
+.approach h3 {
+  margin: 0 0 10px;
+}
+.serviceEnd {
+  margin-top: clamp(34px, 3.4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.serviceEnd a:not(.btn) {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 18px;
+  color: #c73c13;
+  font-weight: 700;
+}
+.serviceEnd .secondary {
+  border-radius: 14px;
+}
+.company:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #f3e7d8f7 0%,
+    #f3e7d8c4 31%,
+    transparent 65%
+  );
+}
+.company .btn {
+  margin-top: 26px;
+}
+.approach {
+  margin-top: clamp(38px, 3.7vw, 72px);
+}
+.approach > div {
+  gap: 4%;
+  margin-top: 26px;
+}
+.approach article {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.approach svg {
+  color: var(--p);
+  margin-bottom: 15px;
+}
+.contactSheet,
+.fieldGuide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.09fr);
+  gap: 5%;
+  align-items: stretch;
+}
+.fieldGuide {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+.guidePhoto,
+.visit {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  background: var(--paper);
+}
+.guidePhoto {
+  min-height: clamp(410px, 31vw, 560px);
+}
+.guidePhoto img,
+.visit img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 88% 50%;
+  transition:
+    opacity 0.55s ease,
+    transform 0.74s var(--ease);
+}
+.guidePhoto img[aria-hidden="true"] {
+  opacity: 0;
+  transform: scale(1.045);
+}
+.guidePhoto img.cutout {
+  object-fit: contain;
+  object-position: center;
+  padding: 6%;
+  mix-blend-mode: multiply;
+}
+.guideStep {
+  border-bottom: 1px solid var(--line);
+}
+.guideStep h2 {
+  display: flex;
+}
+.guideStep button {
+  width: 100%;
+  justify-content: start;
+  padding: clamp(18px, 1.55vw, 28px) 0;
+  font-size: var(--sz);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  gap: 16px;
+  text-align: left;
+}
+.guideStep button span {
+  font-size: 14px;
+  font-weight: 650;
+  color: #74746e;
+}
+.guideStep button svg {
+  margin-left: auto;
+  transition: transform 0.35s var(--ease);
+  flex-shrink: 0;
+}
+.guideStep button[aria-expanded="true"] :is(span, svg) {
+  color: var(--p);
+}
+.guideStep button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.guideAnswer {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.48s var(--ease),
+    opacity 0.38s;
+}
+.guideAnswer[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.guideAnswer > div {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: 34px;
+}
+.guideAnswer a {
+  margin: 18px 0 24px;
+}
+.contactActions {
+  align-self: center;
+  padding: 10px 0;
+}
+.contactActions > div:not(.copyStatus) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(22px, 2.1vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.contactActions span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--mute);
+  font-size: 15px;
+}
+.contactActions span svg {
+  color: var(--p);
+}
+.contactActions a {
+  display: block;
+  font-size: clamp(22px, 2.2vw, 36px);
+  font-weight: 730;
+  letter-spacing: -0.045em;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.contactActions div button {
+  width: 42px;
+  height: 42px;
+  background: var(--paper);
+  border-radius: 50%;
+  flex: none;
+}
+.contactActions div button svg {
+  width: 18px;
+}
+.copyStatus {
+  height: 42px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  color: #506340;
+}
+.visit {
+  display: flex;
+  flex-direction: column;
+  background: #f6f4f0;
+}
+.visit img {
+  position: static;
+  height: clamp(185px, 15vw, 265px);
+  object-position: 85% 58%;
+}
+.visit > div {
+  padding: clamp(24px, 2.4vw, 41px);
+}
+.visit h2 {
+  font-size: clamp(25px, 2.1vw, 36px);
+  margin-bottom: 14px;
+}
+.visit p + p {
+  margin: 8px 0 18px;
+  font-size: 15px;
+}
+.policy p {
+  max-width: 68ch;
+  margin-bottom: 16px;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .company:before {
+    background: linear-gradient(
+      90deg,
+      #f3e7d8f7 0%,
+      #f3e7d8db 40%,
+      transparent 73%
+    );
+  }
+  .company .serviceImage {
+    object-position: 30% center;
+  }
+  .serviceImage {
+    object-position: 57% center;
+  }
+  .serviceText {
+    width: 55%;
+  }
+  .shipping .serviceText p {
+    max-width: 36ch;
+    min-height: 4.62em;
+  }
+  .company .serviceText p {
+    max-width: 34ch;
+  }
+  .terms article {
+    padding: 17px;
+  }
+  .terms {
+    gap: 12px;
+  }
+  .cityChoice button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .information h1 {
+    font-size: clamp(28px, 7vw, 38px);
+    margin-bottom: 20px;
+  }
+  .serviceHero {
+    display: flex;
+    flex-direction: column-reverse;
+    border-radius: 20px;
+    min-height: 0;
+    background: #f1e5d7;
+  }
+  .serviceImage {
+    position: static;
+    aspect-ratio: 1.8;
+    width: 100%;
+    height: auto;
+    object-position: right center;
+    mask-image: linear-gradient(transparent, black 19%);
+  }
+  .serviceText {
+    padding: 25px 6% 0;
+    width: 100%;
+  }
+  .cityChoice {
+    gap: 0;
+    padding: 4px;
+  }
+  .cityChoice button {
+    font-size: 13px;
+    height: 38px;
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .cityChoice svg {
+    width: 15px;
+  }
+  .tariff {
+    margin-top: 20px;
+  }
+  .tariff strong {
+    font-size: 31px;
+  }
+  .tariff span {
+    font-size: 15px;
+  }
+  .serviceText p {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .shipping .serviceText p {
+    min-height: 4.62em;
+  }
+  .company:before {
+    display: none;
+  }
+  .company .btn {
+    margin: 20px 0 10px;
+  }
+  .terms,
+  .approach > div,
+  .fieldGuide,
+  .contactSheet {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .terms article {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 12px;
+    padding: 22px 18px 22px 12px;
+    border-radius: 17px;
+  }
+  .termArt {
+    grid-row: 1/3;
+    width: 58px;
+    margin: -5px 0 0;
+  }
+  .terms h2,
+  .approach h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+  }
+  .terms p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .guidePhoto {
+    min-height: 0;
+    aspect-ratio: 1.8;
+    border-radius: 18px;
+  }
+  .guideStep button {
+    font-size: 19px;
+    gap: 12px;
+  }
+  .guideAnswer > div {
+    padding-left: 0;
+  }
+  .approach > div {
+    gap: 0;
+    margin-top: 18px;
+  }
+  .approach article {
+    padding: 18px 0;
+  }
+  .approach svg {
+    margin-bottom: 9px;
+  }
+  .contactActions {
+    padding: 0;
+  }
+  .contactActions > div:not(.copyStatus) {
+    padding: 15px 0;
+  }
+  .visit {
+    margin-top: 16px;
+    border-radius: 18px;
+  }
+  .contactActions a {
+    font-size: clamp(19px, 5.6vw, 26px);
+  }
+  .serviceEnd {
+    gap: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .cityChoice button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .cityChoice svg {
+    display: none;
+  }
+  .terms article {
+    grid-template-columns: 43px 1fr;
+  }
+  .termArt {
+    width: 46px;
+  }
+  .information h1 {
+    font-size: 26px;
+  }
+  .contactActions div button {
+    width: 35px;
+    height: 35px;
   }
 }
 
