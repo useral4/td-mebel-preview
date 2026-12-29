@@ -1,5 +1,5 @@
 const catalogSEO = (() => {
-  const root = "https://centr-office.ru";
+  const root = "https://centr-office.shop";
   function canonical(k){return root+(k.startsWith('product/')?'/magazin/'+k:k.startsWith('collections/')?'/magazin/folder/'+k.slice(12):k==='collections'?'/collections':k==='catalog'?'/magazin':'/'+k)}
   const descriptions = {
   "product/kreslo-aura-m-fk005-b-chernyj-rv-design-1": "Кресло Aura-M FK005-B Антрацит RV DESIGN. Размеры — 68 × 68 × 103-109. Материал спинки — натуральная кожа/экокожа. Механизм — мультиблок.",
